@@ -1,0 +1,46 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: 'es'
+
+collections:
+  - name: "sesiones"
+    label: "Sesiones Fotográficas"
+    folder: "sesiones"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Descripción", name: "body", widget: "markdown"}
+      - {label: "Imágenes", name: "images", widget: "list", field: {label: Imagen, name: image, widget: image}}
+
+  - name: "videos"
+    label: "Audiovisuales"
+    folder: "videos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Fecha", name: "date", widget: "datetime"}
+      - {label: "Descripción", name: "body", widget: "markdown"}
+      - {label: "Archivo de Video", name: "file", widget: "file"}
+
+  - name: "contenido"
+    label: "Contenido General"
+    files:
+      - file: "content/sobremi.md"
+        label: "Sobre mí"
+        name: "sobremi"
+        fields:
+          - {label: "Contenido", name: "body", widget: "markdown"}
+
+      - file: "content/servicios.md"
+        label: "Servicios"
+        name: "servicios"
+        fields:
+          - {label: "Contenido", name: "body", widget: "markdown"}
